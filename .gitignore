@@ -1,0 +1,27 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python backend
+backend/.venv/
+backend/aether.db
+backend/test_aether.db
+backend/uploads/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Misc / OS / archives
+*.log
+.DS_Store
+Thumbs.db
+files.zip

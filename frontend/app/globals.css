@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0b;
+  --surface: #111113;
+  --ink: #f4f1ea;
+  --mid: #a6a49e;
+  --line: rgba(244, 241, 234, 0.17);
+  --line-strong: rgba(244, 241, 234, 0.5);
+  --mastered: #8fbf9f;
+  --progress: #9db4d6;
+  --warn: #e0b36a;
+  --err: #e08a7d;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f1ea;
+  --surface: #ece8de;
+  --ink: #0a0a0b;
+  --mid: #504e4a;
+  --line: rgba(10, 10, 11, 0.16);
+  --line-strong: rgba(10, 10, 11, 0.48);
+  --mastered: #2e6b44;
+  --progress: #365787;
+  --warn: #946214;
+  --err: #a43d30;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 17.5px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Focus ring strictly visible in ink per WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Spacious hairline cards */
+.aether-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Touch-friendly, generous pill buttons (46px+ min height) */
+.aether-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 8px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  color: var(--ink);
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.aether-pill:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.aether-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aether-pill-solid {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.aether-pill-solid:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+/* Inputs >= 16px prevent iOS Safari zoom on focus */
+.aether-input {
+  width: 100%;
+  min-height: 48px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  transition: border-color 0.16s;
+}
+
+.aether-input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.aether-input::placeholder {
+  color: var(--mid);
+}
+
+.aether-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 8px;
+}
+
+/* Auth page subtle top glow */
+.auth-glow {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 42vh;
+  background: linear-gradient(rgba(244, 241, 234, 0.09), rgba(244, 241, 234, 0));
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .auth-glow {
+  background: linear-gradient(rgba(10, 10, 11, 0.06), rgba(10, 10, 11, 0));
+}
+
+.mono-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--mid);
+}
+
+/* Noticeably enlarge text scale across every component without clipping */
+.text-\[10px\],
+.text-\[10\.5px\],
+.text-\[11px\],
+.text-\[11\.5px\] {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.text-xs {
+  font-size: 15.5px !important;
+  line-height: 1.55 !important;
+}
+
+.text-sm {
+  font-size: 17px !important;
+  line-height: 1.62 !important;
+}
+
+.text-base {
+  font-size: 18px !important;
+  line-height: 1.62 !important;
+}
+
+/* Larger, comfortable table typography */
+table {
+  min-width: 580px;
+}
+table th,
+table td {
+  padding: 16px 18px !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+
+/* Larger range slider thumbs for phone touch */
+input[type="range"] {
+  height: 28px;
+  cursor: pointer;
+}
+
+/* React Flow dark aesthetic overrides */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__controls button {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  fill: var(--ink) !important;
+  width: 38px !important;
+  height: 38px !important;
+}
+.react-flow__minimap {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* Scrollbar minimalism */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 99px;
+}
+
+/* Prevent horizontal overflow on tiny phones */
+@media (max-width: 640px) {
+  .aether-pill {
+    padding: 8px 16px;
+    font-size: 15px;
+    white-space: normal;
+    text-align: center;
+  }
+  .mono-meta {
+    font-size: 13px;
+  }
+}
